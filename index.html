@@ -139,10 +139,9 @@ section { padding: 6rem 0; }
 .hero-face { flex: none; width: 112px; height: 112px; border-radius: 9999px; object-fit: cover; border: 2px solid var(--line); }
 .hero h1 { max-width: 900px; font-size: 3.75rem; line-height: 1; letter-spacing: -0.03em; background: linear-gradient(90deg, #FFFFFF, #9B9B9B); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero-role { font-size: 1.25rem; line-height: 1.75rem; font-weight: 500; color: var(--text); text-wrap: balance; }
-.hero-book { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 1.5rem; align-items: center; max-width: 640px; margin-top: 1rem; padding: 1.5rem; text-align: left; text-decoration: none; background: var(--card); border: 1px solid rgba(232,172,32,0.5); border-radius: 24px; transition: border-color 300ms var(--ease), transform 500ms var(--ease); }
+.hero-book { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 1.5rem; align-items: center; max-width: 640px; margin-top: 1rem; padding: 1.5rem; text-align: left; text-decoration: none; background: var(--card); border: 1px solid rgba(232,172,32,0.5); border-radius: 24px; transition: border-color 300ms var(--ease), transform 500ms var(--ease); }
 .hero-book:hover { border-color: var(--gold); transform: translateY(-2px); }
-.hero-book { position: relative; padding-right: 4rem; }
-.sticker { position: absolute; top: -32px; right: -32px; z-index: 1; width: 88px; height: 88px; display: grid; place-content: center; gap: 0.125rem; border-radius: 9999px; background: var(--gold); color: var(--bg); text-align: center; transform: rotate(12deg); box-shadow: 0 8px 24px rgba(0,0,0,0.45); transition: transform 500ms var(--ease); }
+.sticker { position: relative; grid-column: 3; grid-row: 1; align-self: start; width: 88px; height: 88px; display: grid; place-content: center; gap: 0.125rem; border-radius: 9999px; background: var(--gold); color: var(--bg); text-align: center; transform: rotate(12deg); box-shadow: 0 8px 24px rgba(0,0,0,0.45); transition: transform 500ms var(--ease); }
 .sticker::before { content: ''; position: absolute; inset: 4px; border-radius: inherit; border: 1px dashed rgba(19,18,9,0.45); }
 .sticker small { font-family: var(--mono); font-size: 0.625rem; line-height: 0.75rem; letter-spacing: 0.02em; text-transform: uppercase; }
 .sticker strong { font-size: 1rem; line-height: 1.125rem; font-weight: 700; }
@@ -151,7 +150,7 @@ section { padding: 6rem 0; }
 .hero-book img { width: 96px; border-radius: 4px; transform: rotate(-3deg); box-shadow: 0 12px 32px rgba(0,0,0,0.5); }
 .hero-book-text { display: flex; flex-direction: column; gap: 0.5rem; }
 .hero-hook { font-size: 1.5rem; line-height: 2rem; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
-.hero-hook-accent { font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; color: var(--gold); }
+.hero-hook-accent { font-size: 1.5rem; line-height: 2rem; font-weight: 600; letter-spacing: -0.01em; color: var(--gold); }
 .hero .lead { max-width: 720px; color: var(--muted); font-size: 1.125rem; line-height: 1.75rem; text-wrap: balance; }
 .hero-cta { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-top: 0.5rem; }
 .hero-cta .note { font-size: 0.875rem; line-height: 1.25rem; color: var(--text); opacity: 0.8; max-width: 420px; text-wrap: balance; }
@@ -163,17 +162,21 @@ section { padding: 6rem 0; }
   .hero-id-text { gap: 0.25rem; }
   .hero h1 { font-size: 2rem; line-height: 2.25rem; }
   .hero-role { font-size: 1.125rem; line-height: 1.75rem; }
-  .hero-book { grid-template-columns: 72px minmax(0, 1fr); gap: 1rem; padding: 1rem 2.5rem 1rem 1rem; }
+  .hero-book { position: relative; grid-template-columns: 72px minmax(0, 1fr); gap: 0.75rem; padding: 1rem; }
   .hero-book img { width: 72px; }
-  .sticker { top: -28px; right: -8px; width: 72px; height: 72px; }
+  .sticker { position: absolute; top: 0.75rem; right: 0.75rem; width: 60px; height: 60px; }
+  .hero-book-text .mono { padding-right: 3.75rem; }
+  .sticker small { font-size: 0.5rem; line-height: 0.625rem; }
   .sticker strong { font-size: 0.875rem; line-height: 1rem; }
   .hero-hook { font-size: 1.25rem; line-height: 1.75rem; }
-  .hero-hook-accent { font-size: 1rem; line-height: 1.5rem; }
+  .hero-hook-accent { font-size: 1.25rem; line-height: 1.75rem; }
 }
 @media (max-width: 400px) {
   .hero-face { width: 64px; height: 64px; }
   .hero h1 { font-size: 1.75rem; line-height: 2rem; }
   .hero-role { font-size: 1rem; line-height: 1.5rem; }
+  .sticker { top: 0.5rem; right: 0.5rem; width: 52px; height: 52px; }
+  .sticker strong { font-size: 0.8125rem; line-height: 0.875rem; }
 }
 
 /* ── TWO TRACKS ─────────────────────────────────────── */
@@ -393,7 +396,7 @@ footer a { color: var(--muted); }
         <span class="sticker" aria-hidden="true"><small>Chapter 1</small><strong>Free</strong></span>
         <img src="img/BookCover.jpg?v=3" alt="Cover of The Leadership Fork">
         <div class="hero-book-text">
-          <p class="mono mono-gold">My book · The Leadership Fork · <span class="nowrap">out in 2027</span></p>
+          <p class="mono mono-gold">My book · <span class="nowrap">out in 2027</span></p>
           <p class="hero-hook"><span class="nowrap">Talent is rarely</span> <span class="nowrap">the problem.</span></p>
           <p class="hero-hook-accent">Habits are.</p>
         </div>
