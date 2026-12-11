@@ -142,7 +142,7 @@ section { padding: 4.5rem 0; }
 .hero-role { font-size: 1.25rem; line-height: 1.75rem; font-weight: 500; color: var(--text); text-wrap: balance; }
 .hero-book { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 1.5rem; align-items: center; max-width: 640px; margin-top: 1rem; padding: 1.5rem; text-align: left; text-decoration: none; background: var(--card); border: 1px solid rgba(232,172,32,0.5); border-radius: 24px; transition: border-color 300ms var(--ease), transform 500ms var(--ease); }
 .hero-book:hover { border-color: var(--gold); transform: translateY(-2px); }
-.sticker { position: relative; grid-column: 3; grid-row: 1; align-self: start; width: 88px; height: 88px; display: grid; place-content: center; gap: 0.125rem; border-radius: 9999px; background: var(--gold); color: var(--bg); text-align: center; transform: rotate(12deg); box-shadow: 0 8px 24px rgba(0,0,0,0.45); transition: transform 500ms var(--ease); }
+.sticker { position: relative; grid-column: 3; grid-row: 1; align-self: center; width: 88px; height: 88px; display: grid; place-content: center; gap: 0.125rem; border-radius: 9999px; background: var(--gold); color: var(--bg); text-align: center; transform: rotate(12deg); box-shadow: 0 8px 24px rgba(0,0,0,0.45); transition: transform 500ms var(--ease); }
 .sticker::before { content: ''; position: absolute; inset: 4px; border-radius: inherit; border: 1px dashed rgba(19,18,9,0.45); }
 .sticker small { font-family: var(--mono); font-size: 0.625rem; line-height: 0.75rem; letter-spacing: 0.02em; text-transform: uppercase; }
 .sticker strong { font-size: 1rem; line-height: 1.125rem; font-weight: 700; }
@@ -165,8 +165,7 @@ section { padding: 4.5rem 0; }
   .hero-role { font-size: 1.125rem; line-height: 1.75rem; }
   .hero-book { position: relative; grid-template-columns: 72px minmax(0, 1fr); gap: 0.75rem; padding: 1rem; }
   .hero-book img { width: 72px; }
-  .sticker { position: absolute; top: 0.75rem; right: 0.75rem; width: 60px; height: 60px; }
-  .hero-book-text .mono { padding-right: 3.75rem; }
+  .sticker { position: absolute; top: 0; bottom: 0; right: 0.75rem; margin: auto 0; width: 60px; height: 60px; }
   .sticker small { font-size: 0.5rem; line-height: 0.625rem; }
   .sticker strong { font-size: 0.875rem; line-height: 1rem; }
   .hero-hook { font-size: 1.25rem; line-height: 1.75rem; }
@@ -176,7 +175,7 @@ section { padding: 4.5rem 0; }
   .hero-face { width: 64px; height: 64px; }
   .hero h1 { font-size: 1.75rem; line-height: 2rem; }
   .hero-role { font-size: 1rem; line-height: 1.5rem; }
-  .sticker { top: 0.5rem; right: 0.5rem; width: 52px; height: 52px; }
+  .sticker { right: 0.5rem; width: 52px; height: 52px; }
   .sticker strong { font-size: 0.8125rem; line-height: 0.875rem; }
 }
 
