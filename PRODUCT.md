@@ -10,7 +10,7 @@ web
 
 Four overlapping audiences:
 
-- **Book and newsletter readers**: people in tech teams (senior engineers, scientists, product and design people, tech leads, early managers) discovering *The Leadership Fork* and its biweekly newsletter. This is the primary audience; the main call to action is the newsletter signup.
+- **Book and newsletter readers**: people in tech teams (senior engineers, scientists, product and design people, tech leads, early managers) discovering *The Leadership Fork* and the newsletter that goes out every other week. This is the primary audience; the main call to action is the newsletter signup.
 - **Coaching clients**: leaders and managers looking for a coach who has led teams at scale.
 - **Professional network**: former Amazon colleagues, industry peers and conference contacts.
 - **Opportunities**: people evaluating Michael for speaking, advisory or board roles.
