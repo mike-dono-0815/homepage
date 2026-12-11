@@ -120,7 +120,7 @@ p { text-wrap: pretty; }
 .nav.open .nav-menu { opacity: 1; visibility: visible; transform: none; transition: opacity 250ms var(--ease), transform 250ms var(--ease); }
 .nav-menu a { display: block; padding: 0.75rem 1rem; border-radius: 0.75rem; font-size: 1rem; line-height: 1.5rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: color 300ms var(--ease), background-color 300ms var(--ease); }
 .nav-menu a:hover, .nav-menu a:focus-visible { color: var(--text); background: rgba(255,255,255,0.06); }
-@media (max-width: 1000px) { .nav-links { display: none; } .nav { gap: 1rem; } .nav-toggle { display: block; } }
+@media (max-width: 1000px) { .nav-links { display: none; } .nav { width: 100%; gap: 1rem; } .nav-brand { margin-right: auto; } .nav-toggle { display: block; } }
 @media (min-width: 1001px) { .nav-menu { display: none; } }
 @media (max-width: 360px) { .nav { gap: 0.5rem; padding-left: 1rem; } }
 
