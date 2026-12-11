@@ -193,6 +193,7 @@ section { padding: 4.5rem 0; }
 .spine::before { content: ''; position: absolute; top: 0; bottom: 0; width: 2px; background: var(--line); transform-origin: top; transform: scaleY(var(--spine-progress, 1)); }
 .spine-years { position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: center; height: 100%; padding: 0.25rem 0; }
 .spine-years span { font-family: var(--mono); font-size: 0.75rem; line-height: 1rem; color: var(--muted); background: var(--bg); padding: 0.25rem 0.5rem; border-radius: 9999px; border: 1px solid var(--line); }
+.band .spine-years span { background: var(--surface); }
 .t-card { padding: 1.5rem; background: var(--card); border: 1px solid var(--line); border-radius: 16px; display: flex; flex-direction: column; gap: 0.5rem; transition: border-color 300ms var(--ease), transform 500ms var(--ease); }
 .t-card:hover { border-color: #4A4A44; transform: translateY(-2px); }
 .t-card h3 { font-size: 1.25rem; line-height: 1.75rem; }
@@ -359,9 +360,9 @@ footer a { color: var(--muted); }
     <a class="nav-brand" href="#top">Michael Donoser</a>
     <ul class="nav-links">
       <li><a href="#newsletter">Story</a></li>
+      <li><a href="#book">Book</a></li>
       <li><a href="#tracks">Two tracks</a></li>
       <li><a href="#leadership">Coaching</a></li>
-      <li><a href="#book">Book</a></li>
       <li><a href="#writing">Writing</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -370,9 +371,9 @@ footer a { color: var(--muted); }
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span></button>
     <ul class="nav-menu" id="nav-menu">
       <li><a href="#newsletter">Story</a></li>
+      <li><a href="#book">Book</a></li>
       <li><a href="#tracks">Two tracks</a></li>
       <li><a href="#leadership">Coaching</a></li>
-      <li><a href="#book">Book</a></li>
       <li><a href="#writing">Writing</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -440,18 +441,60 @@ footer a { color: var(--muted); }
     </div>
   </section>
 
+  <!-- BOOK -->
+  <section id="book">
+    <div class="container">
+      <div class="book">
+        <img class="book-cover reveal" src="img/BookCover.jpg?v=3" alt="Cover of The Leadership Fork: 55 Mechanisms for Leading When the Playbook Stops Working">
+        <div class="reveal">
+          <div class="section-head" style="margin-bottom:2rem">
+            <p class="mono">The book · out in 2027</p>
+            <h2>The Leadership Fork</h2>
+            <p>Five situations every leader faces. 55 mechanisms for when the playbook stops working.</p>
+          </div>
+          <ol class="chapters">
+            <li><span class="num">01</span><div class="ch-body">
+              <p class="ch-head"><strong>The Launch Disaster</strong><span class="mono">Psychological safety</span></p>
+              <p class="ch-story">Six months of work go live, and the launch corrupts the order records millions of customers rely on. Rolling back does not undo the damage, and nobody knows why.</p>
+            </div></li>
+            <li><span class="num">02</span><div class="ch-body">
+              <p class="ch-head"><strong>The Friction Point</strong><span class="mono">Collaboration</span></p>
+              <p class="ch-story">Weeks before a hard December deadline, a specification change wipes out six weeks of an engineer&rsquo;s work and forces him into a tense collaboration with the designer behind it.</p>
+            </div></li>
+            <li><span class="num">03</span><div class="ch-body">
+              <p class="ch-head"><strong>The Olympus Bet</strong><span class="mono">Execution</span></p>
+              <p class="ch-story">Months into a flagship project with a fixed November deadline, new data shows that the team&rsquo;s whole technical approach has become the wrong one.</p>
+            </div></li>
+            <li><span class="num">04</span><div class="ch-body">
+              <p class="ch-head"><strong>The Choice Point</strong><span class="mono">Decision making</span></p>
+              <p class="ch-story">Around eighty proposals compete for a year of investment. In the first minute of planning, a visiting director declares what the real problem is, and the room has to decide whether to believe it.</p>
+            </div></li>
+            <li><span class="num">05</span><div class="ch-body">
+              <p class="ch-head"><strong>The AI Frontier</strong><span class="mono">Leading through change</span></p>
+              <p class="ch-story">A company-wide mandate to bring AI into every team lands on both teams the same day, with the same pressure and the same tools.</p>
+            </div></li>
+          </ol>
+          <div class="book-actions">
+            <a class="btn btn-gold" href="#newsletter">Get Chapter 1 with the newsletter</a>
+            <a class="link-quiet" href="https://theleadershipfork.com" target="_blank" rel="noopener">More at theleadershipfork.com &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- TWO TRACKS -->
-  <section id="tracks">
+  <section class="band" id="tracks">
     <div class="container">
       <div class="section-head reveal">
         <p class="mono">Where the habits come from</p>
         <h2>Two tracks, one question</h2>
-        <p>Most people who write about leading teams come from one side. My first track was research, from student to tenured senior researcher. My second was twelve years turning research into products at Amazon.</p>
+        <p>Most people who write about leading teams come from one side. My first track was academia, from student to tenured Senior Researcher. My second was twelve years turning research into products at Amazon.</p>
       </div>
 
       <div class="tracks">
         <div class="track track-research">
-          <div class="track-label"><span class="dot" aria-hidden="true"></span><span class="mono">Track 01 · Research</span></div>
+          <div class="track-label"><span class="dot" aria-hidden="true"></span><span class="mono">Track 01 · Academia</span></div>
           <article class="t-card reveal">
             <span class="when">1996 – 2007 · Graz University of Technology</span>
             <h3>M.Sc. and Ph.D. in computer vision</h3>
@@ -542,7 +585,7 @@ footer a { color: var(--muted); }
   </section>
 
   <!-- LEADERSHIP -->
-  <section class="band" id="leadership">
+  <section id="leadership">
     <div class="container">
       <div class="section-head reveal">
         <p class="mono">Leadership &amp; coaching</p>
@@ -610,48 +653,6 @@ footer a { color: var(--muted); }
             <a href="https://www.linkedin.com/posts/michael-donoser-17449458_generativeai-aiproductivity-personaldevelopment-activity-7366089220383219712-V5xd" target="_blank" rel="noopener">How AI Is Changing My Day-to-Day Work</a>
           </div>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- BOOK -->
-  <section id="book">
-    <div class="container">
-      <div class="book">
-        <img class="book-cover reveal" src="img/BookCover.jpg?v=3" alt="Cover of The Leadership Fork: 55 Mechanisms for Leading When the Playbook Stops Working">
-        <div class="reveal">
-          <div class="section-head" style="margin-bottom:2rem">
-            <p class="mono">The book · out in 2027</p>
-            <h2>The Leadership Fork</h2>
-            <p>Five situations every leader faces. 55 mechanisms for when the playbook stops working.</p>
-          </div>
-          <ol class="chapters">
-            <li><span class="num">01</span><div class="ch-body">
-              <p class="ch-head"><strong>The Launch Disaster</strong><span class="mono">Psychological safety</span></p>
-              <p class="ch-story">Six months of work go live, and the launch corrupts the order records millions of customers rely on. Rolling back does not undo the damage, and nobody knows why.</p>
-            </div></li>
-            <li><span class="num">02</span><div class="ch-body">
-              <p class="ch-head"><strong>The Friction Point</strong><span class="mono">Collaboration</span></p>
-              <p class="ch-story">Weeks before a hard December deadline, a specification change wipes out six weeks of an engineer&rsquo;s work and forces him into a tense collaboration with the designer behind it.</p>
-            </div></li>
-            <li><span class="num">03</span><div class="ch-body">
-              <p class="ch-head"><strong>The Olympus Bet</strong><span class="mono">Execution</span></p>
-              <p class="ch-story">Months into a flagship project with a fixed November deadline, new data shows that the team&rsquo;s whole technical approach has become the wrong one.</p>
-            </div></li>
-            <li><span class="num">04</span><div class="ch-body">
-              <p class="ch-head"><strong>The Choice Point</strong><span class="mono">Decision making</span></p>
-              <p class="ch-story">Around eighty proposals compete for a year of investment. In the first minute of planning, a visiting director declares what the real problem is, and the room has to decide whether to believe it.</p>
-            </div></li>
-            <li><span class="num">05</span><div class="ch-body">
-              <p class="ch-head"><strong>The AI Frontier</strong><span class="mono">Leading through change</span></p>
-              <p class="ch-story">A company-wide mandate to bring AI into every team lands on both teams the same day, with the same pressure and the same tools.</p>
-            </div></li>
-          </ol>
-          <div class="book-actions">
-            <a class="btn btn-gold" href="#newsletter">Get Chapter 1 with the newsletter</a>
-            <a class="link-quiet" href="https://theleadershipfork.com" target="_blank" rel="noopener">More at theleadershipfork.com &rarr;</a>
-          </div>
-        </div>
       </div>
     </div>
   </section>
