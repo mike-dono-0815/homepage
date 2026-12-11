@@ -217,7 +217,7 @@ section { padding: 4.5rem 0; }
 .merge .path-industry { stroke: var(--gold); }
 .merge .meet { fill: var(--gold); }
 .merge h3 { max-width: 680px; font-size: 2.25rem; line-height: 2.5rem; letter-spacing: -0.02em; }
-.merge h3 .dim { color: var(--muted); }
+.merge h3 .accent { display: block; color: var(--gold); }
 .merge p { max-width: 560px; color: var(--muted); font-size: 1.125rem; line-height: 1.75rem; }
 
 @media (max-width: 860px) {
@@ -240,6 +240,7 @@ section { padding: 4.5rem 0; }
 .ch-head strong { font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; }
 .ch-head .mono { color: var(--gold); }
 .ch-story { font-size: 1rem; line-height: 1.5rem; color: var(--text); }
+@media (max-width: 600px) { .ch-head { flex-direction: column; align-items: flex-start; gap: 0.125rem; } }
 .book-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 2rem; }
 @media (max-width: 860px) { .book { grid-template-columns: 1fr; gap: 2rem; } .book-cover { position: static; max-width: 220px; } }
 
@@ -253,7 +254,10 @@ section { padding: 4.5rem 0; }
 .nl-card p { font-size: 0.875rem; line-height: 1.25rem; color: var(--muted); }
 .nl-card .gift { color: var(--gold); font-weight: 600; }
 .nl-embed { border-radius: 8px; overflow: hidden; background: #fff; }
-.nl-embed iframe { display: block; width: 100%; height: 320px; border: 0; }
+.nl-embed iframe { display: block; width: 100%; height: 380px; border: 0; }
+/* Substack's embed switches to a larger layout above ~410px height; these heights fit its content at each width */
+@media (max-width: 600px) { .nl-embed iframe { height: 400px; } }
+@media (max-width: 380px) { .nl-embed iframe { height: 560px; } }
 @media (max-width: 860px) { .nl { grid-template-columns: 1fr; gap: 2rem; } .nl-card { order: -1; padding: 1.5rem; } }
 
 /* ── WRITING ────────────────────────────────────────── */
@@ -577,7 +581,7 @@ footer a { color: var(--muted); }
           <circle class="meet" cx="280" cy="88" r="8"/>
         </svg>
         <p class="mono mono-gold">2026 · Both tracks meet</p>
-        <h3>The biggest leverage point in any organization <span class="dim">isn&rsquo;t the technology. It&rsquo;s the people.</span></h3>
+        <h3>The biggest leverage point in any organization isn&rsquo;t the technology. <span class="accent">It&rsquo;s the people.</span></h3>
         <p>That is what both tracks taught me, and what the book is about.</p>
       </div>
     </div>
