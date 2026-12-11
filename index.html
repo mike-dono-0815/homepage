@@ -109,7 +109,20 @@ p { text-wrap: pretty; }
 .nav-links a { display: block; padding: 0.5rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: color 300ms var(--ease), background-color 300ms var(--ease); }
 .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.06); }
 .nav .btn { padding: 0.5rem 1rem; font-size: 0.875rem; line-height: 1.25rem; }
-@media (max-width: 1000px) { .nav-links { display: none; } .nav { gap: 1rem; } }
+.nav-toggle { display: none; position: relative; width: 2.25rem; height: 2.25rem; margin-left: -0.5rem; border: 0; border-radius: 9999px; background: transparent; color: var(--text); cursor: pointer; transition: background-color 300ms var(--ease); }
+.nav-toggle:hover { background: rgba(255,255,255,0.06); }
+.nav-toggle span { position: absolute; left: 50%; top: 50%; width: 1.125rem; height: 1.5px; margin-left: -0.5625rem; border-radius: 1px; background: currentColor; transition: transform 300ms var(--ease); }
+.nav-toggle span:first-child { transform: translateY(-3.5px); }
+.nav-toggle span:last-child { transform: translateY(3.5px); }
+.nav.open .nav-toggle span:first-child { transform: rotate(45deg); }
+.nav.open .nav-toggle span:last-child { transform: rotate(-45deg); }
+.nav-menu { position: absolute; top: calc(100% + 0.5rem); left: 0; right: 0; padding: 0.5rem; list-style: none; border: 1px solid var(--line); border-radius: 1.25rem; background: rgba(31, 31, 31, 0.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity 250ms var(--ease), transform 250ms var(--ease), visibility 0s linear 250ms; }
+.nav.open .nav-menu { opacity: 1; visibility: visible; transform: none; transition: opacity 250ms var(--ease), transform 250ms var(--ease); }
+.nav-menu a { display: block; padding: 0.75rem 1rem; border-radius: 0.75rem; font-size: 1rem; line-height: 1.5rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: color 300ms var(--ease), background-color 300ms var(--ease); }
+.nav-menu a:hover, .nav-menu a:focus-visible { color: var(--text); background: rgba(255,255,255,0.06); }
+@media (max-width: 1000px) { .nav-links { display: none; } .nav { gap: 1rem; } .nav-toggle { display: block; } }
+@media (min-width: 1001px) { .nav-menu { display: none; } }
+@media (max-width: 360px) { .nav { gap: 0.5rem; padding-left: 1rem; } }
 
 /* ── SECTIONS ───────────────────────────────────────── */
 section { padding: 6rem 0; }
@@ -339,6 +352,16 @@ footer a { color: var(--muted); }
       <li><a href="#contact">Contact</a></li>
     </ul>
     <a class="btn btn-gold" href="#newsletter">Subscribe</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span></button>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="#newsletter">Why</a></li>
+      <li><a href="#tracks">Two tracks</a></li>
+      <li><a href="#leadership">Coaching</a></li>
+      <li><a href="#book">Book</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
   </nav>
 </div>
 
@@ -782,6 +805,23 @@ footer a { color: var(--muted); }
 </footer>
 
 <script>
+(function () {
+  var nav = document.querySelector('.nav');
+  var toggle = nav.querySelector('.nav-toggle');
+  var menu = document.getElementById('nav-menu');
+  function setOpen(open) {
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  toggle.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('click', function (e) { if (!nav.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); toggle.focus(); }
+  });
+  window.matchMedia('(min-width: 1001px)').addEventListener('change', function (m) { if (m.matches) setOpen(false); });
+})();
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var merge = document.getElementById('merge');
